@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaleth & Erika - Invitación</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(to bottom, #0b1f3a, #1c3d5a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .image {
+      background: url('https://images.unsplash.com/photo-1520854221256-17451cc331bf') center/cover;
+      height: 220px;
+    }
+
+    .content {
+      padding: 30px 20px;
+    }
+
+    .ornament {
+      font-size: 28px;
+      color: #2ecc71;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      color: #0b1f3a;
+      margin: 10px 0;
+    }
+
+    .date {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #555;
+    }
+
+    .details {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    #countdown {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #2ecc71;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #0b1f3a;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #163b6d;
+    }
+
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .footer {
+      font-size: 13px;
+      margin-top: 15px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <div class="image"></div>
+
+    <div class="content">
+      <div class="ornament">❀ ❀ ❀</div>
+
+      <p>Con la bendición de Dios</p>
+
+      <h1>Kaleth & Erika</h1>
+
+      <div class="date">12 de Julio 2026</div>
+
+      <div class="details">
+        Ceremonia:<br>
+        Escuela Adventista Peniel<br><br>
+
+        Recepción:<br>
+        Rancho Guápiles
+      </div>
+
+      <div id="countdown"></div>
+
+      <!-- Mapa -->
+      <iframe src="https://www.google.com/maps?q=Guapiles,Costa+Rica&output=embed"></iframe>
+
+      <a href="https://wa.me/50688270255?text=Hola,%20confirmo%20mi%20asistencia%20a%20su%20boda" class="btn">Confirmar asistencia</a>
+
+      <div class="footer">Con amor, te esperamos ♥</div>
+    </div>
+  </div>
+
+  <script>
+    const weddingDate = new Date("July 12, 2026 00:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      countdown.innerHTML = `Faltan ${days} días, ${hours} horas y ${minutes} minutos`;
+    }, 1000);
+  </script>
+
+</body>
+</html>
